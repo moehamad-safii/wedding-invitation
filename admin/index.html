@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171714">
+    <title>Wedding Admin - Invitation Builder</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="#dashboard" class="logo">WEDDING<span>.</span></a>
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="menu active">▦ Dashboard</a>
+            <a href="#form-undangan" class="menu">✎ Data Undangan</a>
+            <a href="#form-mempelai" class="menu">♡ Data Mempelai</a>
+            <a href="#form-galeri" class="menu">▧ Kelola Galeri</a>
+            <a href="#form-acara" class="menu">◷ Acara</a>
+            <a href="#form-gift" class="menu">◇ Wedding Gift</a>
+            <a href="#form-musik" class="menu">♫ Musik</a>
+            <a href="#live-preview" class="menu">▣ Live Preview</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html" target="_blank" rel="noopener">
+                ↗ Lihat Website
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar" id="dashboard">
+            <div>
+                <p class="eyebrow">WEDDING MANAGEMENT</p>
+                <h1>Invitation Builder</h1>
+                <p class="topbar-description">
+                    Kelola informasi undangan pernikahan dalam satu tempat.
+                </p>
+            </div>
+
+            <span class="admin-badge">ADMIN PANEL</span>
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome-card">
+            <div>
+                <p class="welcome-label">WELCOME BACK</p>
+                <h2>Kelola Undangan Pernikahan</h2>
+                <p>
+                    Atur informasi pasangan, acara, foto, dan detail undangan.
+                </p>
+            </div>
+
+            <div class="welcome-icon">♡</div>
+        </section>
+
+        <!-- QUICK INFO -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-icon">♡</span>
+                <div>
+                    <p>MEMPELAI</p>
+                    <h3 id="statCouple">Belum diatur</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">◷</span>
+                <div>
+                    <p>TANGGAL PERNIKAHAN</p>
+                    <h3 id="statDate">Belum diatur</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">▣</span>
+                <div>
+                    <p>STATUS DATA</p>
+                    <h3 id="statStatus">Belum disimpan</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORM -->
+        <form id="weddingForm">
+
+            <!-- GENERAL -->
+            <section class="section-heading" id="form-undangan">
+                <div>
+                    <p class="eyebrow">GENERAL INFORMATION</p>
+                    <h2>Informasi Undangan</h2>
+                </div>
+            </section>
+
+            <section class="form-card">
+                <div class="card-heading">
+                    <div class="number">01</div>
+                    <div>
+                        <h3>Informasi Umum</h3>
+                        <p>Informasi dasar pernikahan.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="groomName">Nama Mempelai Pria *</label>
+                        <input type="text" id="groomName" placeholder="Contoh: Alex Pratama" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="brideName">Nama Mempelai Wanita *</label>
+                        <input type="text" id="brideName" placeholder="Contoh: Amanda Putri" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="weddingDate">Tanggal Pernikahan *</label>
+                        <input type="date" id="weddingDate" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="tagline">Judul / Tagline</label>
+                        <input type="text" id="tagline" placeholder="Two souls, one beautiful journey">
+                    </div>
+
+                    <div class="field full">
+                        <label for="description">Deskripsi Undangan</label>
+                        <textarea id="description" rows="4" placeholder="Tuliskan kalimat pembuka undangan..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COUPLE -->
+            <section class="section-heading" id="form-mempelai">
+                <div>
+                    <p class="eyebrow">BRIDE & GROOM</p>
+                    <h2>Profil Mempelai</h2>
+                </div>
+            </section>
+
+            <section class="form-card">
+                <div class="card-heading">
+                    <div class="number">02</div>
+                    <div>
+                        <h3>Informasi Keluarga</h3>
+                        <p>Nama orang tua kedua mempelai.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="groomFather">Nama Ayah Mempelai Pria</label>
+                        <input type="text" id="groomFather" placeholder="Nama ayah">
+                    </div>
+
+                    <div class="field">
+                        <label for="groomMother">Nama Ibu Mempelai Pria</label>
+                        <input type="text" id="groomMother" placeholder="Nama ibu">
+                    </div>
+
+                    <div class="field">
+                        <label for="brideFather">Nama Ayah Mempelai Wanita</label>
+                        <input type="text" id="brideFather" placeholder="Nama ayah">
+                    </div>
+
+                    <div class="field">
+                        <label for="brideMother">Nama Ibu Mempelai Wanita</label>
+                        <input type="text" id="brideMother" placeholder="Nama ibu">
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHOTO UPLOAD -->
+            <section class="form-card">
+                <div class="card-heading">
+                    <div class="number">03</div>
+                    <div>
+                        <h3>Foto Mempelai</h3>
+                        <p>Upload foto dari laptop atau gunakan URL gambar.</p>
+                    </div>
+                </div>
+
+                <div class="photo-grid">
+
+                    <!-- GROOM PHOTO -->
+                    <div class="photo-upload-card">
+                        <h4>Foto Mempelai Pria</h4>
+
+                        <div class="photo-preview">
+                            <img
+                                id="groomPhotoPreview"
+                                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800"
+                                alt="Preview mempelai pria"
+                            >
+                        </div>
+
+                        <label class="upload-button" for="groomPhotoFile">
+                            ↑ Pilih Foto Pria
+                        </label>
+
+                        <input
+                            type="file"
+                            id="groomPhotoFile"
+                            accept="image/jpeg,image/png,image/webp"
+                            hidden
+                        >
+
+                        <label for="groomPhotoUrl" class="small-label">
+                            Atau masukkan URL foto
+                        </label>
+
+                        <input
+                            type="url"
+                            id="groomPhotoUrl"
+                            placeholder="https://alamat-foto.jpg"
+                        >
+
+                        <input type="hidden" id="groomPhoto">
+
+                        <p class="upload-note" id="groomPhotoStatus">
+                            Belum ada foto baru dipilih.
+                        </p>
+                    </div>
+
+                    <!-- BRIDE PHOTO -->
+                    <div class="photo-upload-card">
+                        <h4>Foto Mempelai Wanita</h4>
+
+                        <div class="photo-preview">
+                            <img
+                                id="bridePhotoPreview"
+                                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800"
+                                alt="Preview mempelai wanita"
+                            >
+                        </div>
+
+                        <label class="upload-button" for="bridePhotoFile">
+                            ↑ Pilih Foto Wanita
+                        </label>
+
+                        <input
+                            type="file"
+                            id="bridePhotoFile"
+                            accept="image/jpeg,image/png,image/webp"
+                            hidden
+                        >
+
+                        <label for="bridePhotoUrl" class="small-label">
+                            Atau masukkan URL foto
+                        </label>
+
+                        <input
+                            type="url"
+                            id="bridePhotoUrl"
+                            placeholder="https://alamat-foto.jpg"
+                        >
+
+                        <input type="hidden" id="bridePhoto">
+
+                        <p class="upload-note" id="bridePhotoStatus">
+                            Belum ada foto baru dipilih.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-grid social-grid">
+                    <div class="field">
+                        <label for="groomInstagram">Instagram Mempelai Pria</label>
+                        <input type="text" id="groomInstagram" placeholder="@username">
+                    </div>
+
+                    <div class="field">
+                        <label for="brideInstagram">Instagram Mempelai Wanita</label>
+                        <input type="text" id="brideInstagram" placeholder="@username">
+                    </div>
+                </div>
+            </section>
+
+            <!-- GALLERY MANAGEMENT -->
+            <section class="section-heading" id="form-galeri">
+                <div>
+                    <p class="eyebrow">OUR MOMENTS</p>
+                    <h2>Kelola Galeri</h2>
+                </div>
+            </section>
+
+            <section class="form-card">
+                <div class="card-heading">
+                    <div class="number">04</div>
+                    <div>
+                        <h3>Foto Galeri Pernikahan</h3>
+                        <p>Unggah atau ganti empat foto yang tampil pada halaman undangan.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-admin-grid">
+
+                    <div class="photo-upload-card">
+                        <h4>Foto Galeri 1</h4>
+                        <div class="photo-preview gallery-photo-preview">
+                            <img
+                                id="galleryPhoto1Preview"
+                                src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900"
+                                alt="Preview galeri 1"
+                            >
+                        </div>
+                        <label class="upload-button" for="galleryPhoto1File">↑ Pilih Foto 1</label>
+                        <input type="file" id="galleryPhoto1File" accept="image/jpeg,image/png,image/webp" hidden>
+                        <input type="hidden" id="galleryPhoto1">
+                        <p class="upload-note" id="galleryPhoto1Status">Menggunakan foto bawaan.</p>
+                    </div>
+
+                    <div class="photo-upload-card">
+                        <h4>Foto Galeri 2</h4>
+                        <div class="photo-preview gallery-photo-preview">
+                            <img
+                                id="galleryPhoto2Preview"
+                                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900"
+                                alt="Preview galeri 2"
+                            >
+                        </div>
+                        <label class="upload-button" for="galleryPhoto2File">↑ Pilih Foto 2</label>
+                        <input type="file" id="galleryPhoto2File" accept="image/jpeg,image/png,image/webp" hidden>
+                        <input type="hidden" id="galleryPhoto2">
+                        <p class="upload-note" id="galleryPhoto2Status">Menggunakan foto bawaan.</p>
+                    </div>
+
+                    <div class="photo-upload-card">
+                        <h4>Foto Galeri 3</h4>
+                        <div class="photo-preview gallery-photo-preview">
+                            <img
+                                id="galleryPhoto3Preview"
+                                src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900"
+                                alt="Preview galeri 3"
+                            >
+                        </div>
+                        <label class="upload-button" for="galleryPhoto3File">↑ Pilih Foto 3</label>
+                        <input type="file" id="galleryPhoto3File" accept="image/jpeg,image/png,image/webp" hidden>
+                        <input type="hidden" id="galleryPhoto3">
+                        <p class="upload-note" id="galleryPhoto3Status">Menggunakan foto bawaan.</p>
+                    </div>
+
+                    <div class="photo-upload-card">
+                        <h4>Foto Galeri 4</h4>
+                        <div class="photo-preview gallery-photo-preview">
+                            <img
+                                id="galleryPhoto4Preview"
+                                src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=900"
+                                alt="Preview galeri 4"
+                            >
+                        </div>
+                        <label class="upload-button" for="galleryPhoto4File">↑ Pilih Foto 4</label>
+                        <input type="file" id="galleryPhoto4File" accept="image/jpeg,image/png,image/webp" hidden>
+                        <input type="hidden" id="galleryPhoto4">
+                        <p class="upload-note" id="galleryPhoto4Status">Menggunakan foto bawaan.</p>
+                    </div>
+
+                </div>
+
+                <p class="field-hint gallery-hint">
+                    Format JPG, PNG, atau WEBP. Maksimal 10 MB per foto sebelum dikompres.
+                    Perubahan akan tersimpan sebagai draft dan dapat dilihat melalui Live Preview.
+                </p>
+            </section>
+
+            <!-- EVENTS -->
+            <section class="section-heading" id="form-acara">
+                <div>
+                    <p class="eyebrow">WEDDING EVENT</p>
+                    <h2>Detail Acara</h2>
+                </div>
+            </section>
+
+            <section class="form-card">
+                <div class="card-heading">
+                    <div class="number">05</div>
+                    <div>
+                        <h3>Akad Nikah</h3>
+                        <p>Atur jadwal dan lokasi akad nikah.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="akadDate">Tanggal Akad</label>
+                        <input type="date" id="akadDate">
+                    </div>
+
+                    <div class="field">
+                        <label for="akadTime">Waktu Akad</label>
+                        <input type="time" id="akadTime">
+                    </div>
+
+                    <div class="field">
+                        <label for="akadVenue">Nama Tempat</label>
+                        <input type="text" id="akadVenue" placeholder="Nama gedung">
+                    </div>
+
+                    <div class="field">
+                        <label for="akadAddress">Alamat</label>
+                        <input type="text" id="akadAddress" placeholder="Alamat lengkap">
+                    </div>
+
+                    <div class="field full">
+                        <label for="akadMaps">Link Google Maps</label>
+                        <input type="url" id="akadMaps" placeholder="https://maps.google.com/...">
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-card">
+                <div class="card-heading">
+                    <div class="number">06</div>
+                    <div>
+                        <h3>Resepsi</h3>
+                        <p>Atur jadwal dan lokasi resepsi.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="receptionDate">Tanggal Resepsi</label>
+                        <input type="date" id="receptionDate">
+                    </div>
+
+                    <div class="field">
+                        <label for="receptionTime">Waktu Resepsi</label>
+                        <input type="time" id="receptionTime">
+                    </div>
+
+                    <div class="field">
+                        <label for="receptionVenue">Nama Tempat</label>
+                        <input type="text" id="receptionVenue" placeholder="Nama gedung">
+                    </div>
+
+                    <div class="field">
+                        <label for="receptionAddress">Alamat</label>
+                        <input type="text" id="receptionAddress" placeholder="Alamat lengkap">
+                    </div>
+
+                    <div class="field full">
+                        <label for="receptionMaps">Link Google Maps</label>
+                        <input type="url" id="receptionMaps" placeholder="https://maps.google.com/...">
+                    </div>
+                </div>
+            </section>
+
+            <!-- GIFT -->
+            <section class="section-heading" id="form-gift">
+                <div>
+                    <p class="eyebrow">WEDDING GIFT</p>
+                    <h2>Informasi Hadiah</h2>
+                </div>
+            </section>
+
+            <section class="form-card">
+                <div class="card-heading">
+                    <div class="number">07</div>
+                    <div>
+                        <h3>Rekening Bank</h3>
+                        <p>Informasi rekening penerima hadiah.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="bankName">Nama Bank</label>
+                        <input type="text" id="bankName" placeholder="Contoh: BCA">
+                    </div>
+
+                    <div class="field">
+                        <label for="accountNumber">Nomor Rekening</label>
+                        <input type="text" id="accountNumber" placeholder="Nomor rekening">
+                    </div>
+
+                    <div class="field full">
+                        <label for="accountOwner">Nama Pemilik Rekening</label>
+                        <input type="text" id="accountOwner" placeholder="Nama pemilik rekening">
+                    </div>
+                </div>
+            </section>
+
+            <!-- MUSIC -->
+            <section class="section-heading" id="form-musik">
+                <div>
+                    <p class="eyebrow">BACKGROUND MUSIC</p>
+                    <h2>Musik Undangan</h2>
+                </div>
+            </section>
+
+            <section class="form-card">
+                <div class="card-heading">
+                    <div class="number">08</div>
+                    <div>
+                        <h3>Musik Latar</h3>
+                        <p>Masukkan URL file musik MP3.</p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="musicUrl">URL Musik (MP3)</label>
+                    <input type="url" id="musicUrl" placeholder="https://alamat-musik.mp3">
+                    <p class="field-hint">
+                        Fitur pemutaran musik di halaman undangan akan kita integrasikan setelah ini.
+                    </p>
+                </div>
+            </section>
+
+            <!-- LIVE PREVIEW -->
+            <section class="section-heading" id="live-preview">
+                <div>
+                    <p class="eyebrow">REAL-TIME PREVIEW</p>
+                    <h2>Pratinjau Undangan</h2>
+                </div>
+            </section>
+
+            <section class="preview-card">
+                <div class="preview-toolbar">
+                    <div>
+                        <span class="preview-dot"></span>
+                        <strong>Website Preview</strong>
+                    </div>
+
+                    <button type="button" id="refreshPreview" class="btn-preview">
+                        ↻ Refresh Preview
+                    </button>
+                </div>
+
+                <iframe
+                    id="previewFrame"
+                    src="../index.html?preview=1"
+                    title="Preview website undangan"
+                    loading="lazy"
+                ></iframe>
+            </section>
+
+            <!-- ACTION BUTTONS -->
+            <div class="form-actions">
+                <button type="button" id="resetButton" class="btn-secondary">
+                    Reset Form
+                </button>
+
+                <button type="submit" class="btn-primary">
+                    ✓ SIMPAN DATA UNDANGAN
+                </button>
+            </div>
+
+            <p id="statusMessage" role="status" aria-live="polite"></p>
+
+        </form>
+
+        <footer class="admin-footer">
+            <p>WEDDING INVITATION BUILDER</p>
+            <span>Made with care.</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171714">
+
+    <title>Undangan Pernikahan</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- COVER UNDANGAN -->
+    <div class="opening-screen" id="openingScreen">
+        <div class="opening-content">
+            <p class="opening-subtitle">THE WEDDING OF</p>
+
+            <h1>
+                <span id="openingGroom">Alex</span>
+                <span>&</span>
+                <span id="openingBride">Amanda</span>
+            </h1>
+
+            <p class="opening-date" id="openingDate">20 . 12 . 2026</p>
+
+            <div class="opening-divider"></div>
+
+            <p class="guest-label">Kepada Yth.</p>
+            <h3 id="guest-name">Tamu Undangan</h3>
+
+            <button id="openInvitation" class="open-button">
+                BUKA UNDANGAN
+            </button>
+        </div>
+    </div>
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#home" class="nav-logo">
+            <span id="navGroom">A</span>
+            <span>&</span>
+            <span id="navBride">A</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#couple">Mempelai</a>
+            <a href="#event">Acara</a>
+            <a href="#gallery">Galeri</a>
+            <a href="#rsvp">RSVP</a>
+        </div>
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="section-subtitle">THE WEDDING OF</p>
+
+            <h1>
+                <span id="heroGroom">Alex</span>
+                <span>&</span>
+                <span id="heroBride">Amanda</span>
+            </h1>
+
+            <p class="hero-date" id="heroDate">
+                MINGGU, 20 DESEMBER 2026
+            </p>
+
+            <div class="gold-line"></div>
+
+            <p class="hero-description">
+                Dengan penuh kebahagiaan, kami mengundang Anda
+                untuk hadir dan menjadi bagian dari hari istimewa kami.
+            </p>
+
+            <a href="#event" class="hero-button">
+                LIHAT DETAIL ACARA
+            </a>
+        </div>
+    </section>
+
+
+    <!-- INTRO -->
+    <section class="intro section-padding">
+        <p class="section-subtitle">ASSALAMUALAIKUM WARAHMATULLAHI WABARAKATUH</p>
+
+        <h2 class="section-title">Dengan Memohon Rahmat dan Ridho Allah SWT</h2>
+
+        <p class="intro-text" id="weddingDescription">
+            Dengan memohon rahmat dan ridho Allah SWT,
+            kami bermaksud menyelenggarakan pernikahan putra-putri kami.
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami
+            apabila Bapak/Ibu/Saudara/i berkenan hadir.
+        </p>
+
+        <div class="date-number" id="introDate">20.12.26</div>
+    </section>
+
+
+    <!-- COUPLE -->
+    <section class="couple section-padding" id="couple">
+        <div class="section-heading">
+            <p class="section-subtitle">THE BRIDE & GROOM</p>
+            <h2 class="section-title">Mempelai</h2>
+        </div>
+
+        <div class="couple-grid">
+
+            <!-- MEMPELAI PRIA -->
+            <div class="person">
+                <img
+                    id="groomImage"
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800"
+                    alt="Mempelai pria"
+                >
+
+                <p class="person-label">THE GROOM</p>
+
+                <h3 id="groomDisplay">Alex Pratama</h3>
+
+                <p class="person-detail" id="groomParents">
+                    Putra dari Bapak Budi & Ibu Rina
+                </p>
+
+                <p class="person-social" id="groomSocial">
+                    @alexpratama
+                </p>
+            </div>
+
+            <div class="couple-symbol">&</div>
+
+            <!-- MEMPELAI WANITA -->
+            <div class="person">
+                <img
+                    id="brideImage"
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800"
+                    alt="Mempelai wanita"
+                >
+
+                <p class="person-label">THE BRIDE</p>
+
+                <h3 id="brideDisplay">Amanda Putri</h3>
+
+                <p class="person-detail" id="brideParents">
+                    Putri dari Bapak Ahmad & Ibu Siti
+                </p>
+
+                <p class="person-social" id="brideSocial">
+                    @amandaputri
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- COUNTDOWN -->
+    <section class="countdown-section section-padding">
+        <p class="section-subtitle">SAVE THE DATE</p>
+        <h2 class="section-title">Menuju Hari Bahagia</h2>
+
+        <div class="countdown-container">
+            <div class="countdown-item">
+                <span id="days">00</span>
+                <p>Hari</p>
+            </div>
+
+            <div class="countdown-item">
+                <span id="hours">00</span>
+                <p>Jam</p>
+            </div>
+
+            <div class="countdown-item">
+                <span id="minutes">00</span>
+                <p>Menit</p>
+            </div>
+
+            <div class="countdown-item">
+                <span id="seconds">00</span>
+                <p>Detik</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- EVENT -->
+    <section class="event section-padding" id="event">
+        <div class="section-heading">
+            <p class="section-subtitle">WEDDING EVENT</p>
+            <h2 class="section-title">Detail Acara</h2>
+        </div>
+
+        <div class="event-grid">
+
+            <!-- AKAD -->
+            <div class="event-card">
+                <div class="event-icon">✦</div>
+
+                <h3>Akad Nikah</h3>
+
+                <p id="akadDisplayDate">20 Desember 2026</p>
+
+                <p id="akadDisplayTime">08.00 WIB - Selesai</p>
+
+                <div class="gold-line"></div>
+
+                <p class="venue" id="akadDisplayVenue">
+                    Grand Ballroom
+                </p>
+
+                <p id="akadDisplayAddress">
+                    Semarang, Jawa Tengah
+                </p>
+
+                <a
+                    id="akadDisplayMaps"
+                    href="https://maps.google.com/?q=Semarang"
+                    target="_blank"
+                    rel="noopener"
+                    class="text-link"
+                >
+                    LIHAT LOKASI ↗
+                </a>
+            </div>
+
+
+            <!-- RESEPSI -->
+            <div class="event-card">
+                <div class="event-icon">✦</div>
+
+                <h3>Resepsi</h3>
+
+                <p id="receptionDisplayDate">20 Desember 2026</p>
+
+                <p id="receptionDisplayTime">11.00 - 14.00 WIB</p>
+
+                <div class="gold-line"></div>
+
+                <p class="venue" id="receptionDisplayVenue">
+                    Grand Ballroom
+                </p>
+
+                <p id="receptionDisplayAddress">
+                    Semarang, Jawa Tengah
+                </p>
+
+                <a
+                    id="receptionDisplayMaps"
+                    href="https://maps.google.com/?q=Semarang"
+                    target="_blank"
+                    rel="noopener"
+                    class="text-link"
+                >
+                    LIHAT LOKASI ↗
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    
+<!-- GALLERY -->
+<section class="gallery section-padding" id="gallery">
+    <div class="section-heading">
+        <p class="section-subtitle">OUR MOMENTS</p>
+        <h2 class="section-title">Galeri</h2>
+    </div>
+
+    <div class="gallery-grid">
+        <img
+            id="galleryImage1"
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900"
+            alt="Foto pernikahan 1"
+        >
+
+        <img
+            id="galleryImage2"
+            src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900"
+            alt="Foto pernikahan 2"
+        >
+
+        <img
+            id="galleryImage3"
+            src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900"
+            alt="Foto pernikahan 3"
+        >
+
+        <img
+            id="galleryImage4"
+            src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=900"
+            alt="Foto pernikahan 4"
+        >
+    </div>
+</section>
+
+
+
+    <!-- RSVP -->
+    <section class="rsvp section-padding" id="rsvp">
+        <div class="section-heading">
+            <p class="section-subtitle">KINDLY RSVP</p>
+            <h2 class="section-title">Konfirmasi Kehadiran</h2>
+
+            <p class="rsvp-description">
+                Merupakan suatu kehormatan bagi kami apabila Anda
+                berkenan hadir di hari bahagia kami.
+            </p>
+        </div>
+
+        <form id="rsvpForm" class="rsvp-form">
+            <div class="form-group">
+                <label for="rsvpName">Nama</label>
+
+                <input
+                    type="text"
+                    id="rsvpName"
+                    name="name"
+                    placeholder="Masukkan nama Anda"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="attendance">Konfirmasi Kehadiran</label>
+
+                <select id="attendance" name="attendance" required>
+                    <option value="">Pilih konfirmasi</option>
+                    <option value="Hadir">Hadir</option>
+                    <option value="Tidak Hadir">Tidak Hadir</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="guestCount">Jumlah Tamu</label>
+
+                <select id="guestCount" name="guestCount">
+                    <option value="1">1 Orang</option>
+                    <option value="2">2 Orang</option>
+                    <option value="3">3 Orang</option>
+                    <option value="4">4 Orang</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Ucapan dan Doa</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    placeholder="Tuliskan ucapan dan doa..."
+                ></textarea>
+            </div>
+
+            <button type="submit" class="submit-button">
+                KIRIM KONFIRMASI
+            </button>
+
+            <p id="rsvpMessage" class="rsvp-message"></p>
+        </form>
+    </section>
+
+
+    <!-- WEDDING GIFT -->
+    <section class="gift section-padding">
+        <div class="section-heading">
+            <p class="section-subtitle">WEDDING GIFT</p>
+            <h2 class="section-title">Tanda Kasih</h2>
+
+            <p class="gift-description">
+                Doa restu Anda merupakan hadiah terindah bagi kami.
+                Namun apabila ingin memberikan tanda kasih,
+                dapat melalui informasi berikut.
+            </p>
+        </div>
+
+        <div class="bank-card">
+            <p id="bankDisplayName">BANK BCA</p>
+
+            <h3 id="accountNumber">1234567890</h3>
+
+            <p id="accountOwner">Alex Pratama</p>
+
+            <button
+                type="button"
+                onclick="copyAccount()"
+                class="copy-button"
+            >
+                SALIN NOMOR REKENING
+            </button>
+        </div>
+    </section>
+
+
+    <!-- CLOSING -->
+    <section class="closing section-padding">
+        <p class="section-subtitle">THANK YOU</p>
+
+        <h2>
+            Merupakan Kehormatan
+            <br>
+            Bagi Kami
+        </h2>
+
+        <p>
+            Atas kehadiran dan doa restu
+            Bapak/Ibu/Saudara/i, kami mengucapkan terima kasih.
+        </p>
+
+        <div class="gold-line"></div>
+
+        <h2 class="closing-names">
+            <span id="footerGroom">Alex</span>
+            <span>&</span>
+            <span id="footerBride">Amanda</span>
+        </h2>
+    </section>
+    <!-- WEDDING MUSIC PLAYER -->
+    <audio id="weddingMusic" loop preload="auto"></audio>
+
+    <button
+        id="musicToggle"
+        class="music-toggle"
+        type="button"
+        aria-label="Putar musik"
+        title="Putar musik"
+    >
+        <span id="musicIcon">♫</span>
+    </button>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Wedding Invitation</p>
+        <p>Made with Love</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="assets/js/script.js"></script>
+
+</body>
+</html>
+
+</body>
+</html>
