@@ -3,9 +3,11 @@
 ========================================= */
 
 // URL API diambil dari parameter ?api=
-const params = new URLSearchParams(window.location.search);
-const API_URL = params.get("api") || "";
+// URL API Google Apps Script
+const API_URL = "https://script.google.com/macros/s/AKfycbwNzU35B1q2CqiL3LerZj-g4Wk0_vYYYu1d9ugrlt815Y6rscz5sJQRS-NZlnJDlLQB/exec";
 
+// Mengambil parameter nama tamu
+const params = new URLSearchParams(window.location.search);
 let weddingData = {};
 
 // Mengambil data menggunakan JSONP
