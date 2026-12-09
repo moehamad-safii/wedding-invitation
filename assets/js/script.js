@@ -266,14 +266,44 @@ function formatOpeningDate(dateString) {
   return `${day} . ${month} . ${year}`;
 }
 
-function formatTime(timeString) {
-  if (!timeString) return "";
+function formatTime(value) {
+  if (!value) return "";
 
-  return String(timeString)
-    .replace(/:/g, ".")
-    .replace(/\s*-\s*/g, " - ");
+  // Jika Google Sheets mengirim objek Date
+  if (value instanceof Date) {
+    return new Intl.DateTimeFormat("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "Asia/Jakarta",
+    }).format(value);
+  }
+
+  const time = String(value).trim();
+
+  // Format HH:MM atau HH:MM:SS
+  const match = time.match(/^(\d{1,2}):(\d{2})/);
+
+  if (match) {
+    return `${match[1].padStart(2, "0")}:${match[2]}`;
+  }
+
+  // Format ISO dari Google Sheets
+  if (time.includes("T")) {
+    const date = new Date(time);
+
+    if (!isNaN(date.getTime())) {
+      return new Intl.DateTimeFormat("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+        timeZone: "Asia/Jakarta",
+      }).format(date);
+    }
+  }
+
+  return time;
 }
-
 /* =====================================================
    APPLY GOOGLE SHEETS DATA
 ===================================================== */
