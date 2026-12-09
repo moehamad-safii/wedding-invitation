@@ -1,63 +1,98 @@
-// ==============================
-// KONFIGURASI FOTO GALERI
-// ==============================
+/* =====================================================
+   WEDDING GALLERY
+   Mengambil 4 foto dari Google Sheets
+===================================================== */
 
-const galleryPhotos = [
-  {
-    image: "assets/images/gallery/photo-1.jpg",
-    title: "Our Beginning",
-  },
+(function () {
+  const galleryConfig = [
+    {
+      id: "galleryImage1",
+      key: "galleryPhoto1",
+      title: "Our Beginning",
+    },
+    {
+      id: "galleryImage2",
+      key: "galleryPhoto2",
+      title: "Beautiful Moment",
+    },
+    {
+      id: "galleryImage3",
+      key: "galleryPhoto3",
+      title: "Together Forever",
+    },
+    {
+      id: "galleryImage4",
+      key: "galleryPhoto4",
+      title: "Our Memories",
+    },
+  ];
 
-  {
-    image: "assets/images/gallery/photo-2.jpg",
-    title: "Beautiful Moment",
-  },
+  // Mengubah link Google Drive menjadi thumbnail
+  function convertImageUrl(value) {
+    if (!value) return "";
 
-  {
-    image: "assets/images/gallery/photo-3.jpg",
-    title: "Together Forever",
-  },
+    let imageUrl = String(value).trim();
 
-  {
-    image: "assets/images/gallery/photo-4.jpg",
-    title: "Our Memories",
-  },
+    const driveFileMatch = imageUrl.match(
+      /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/,
+    );
 
-  {
-    image: "assets/images/gallery/photo-5.jpg",
-    title: "Love Story",
-  },
+    const driveIdMatch = imageUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
 
-  {
-    image: "assets/images/gallery/photo-6.jpg",
-    title: "Our Journey",
-  },
-];
+    if (driveFileMatch) {
+      imageUrl = `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w1200`;
+    } else if (
+      imageUrl.includes("drive.google.com/thumbnail") &&
+      driveIdMatch
+    ) {
+      imageUrl = `https://drive.google.com/thumbnail?id=${driveIdMatch[1]}&sz=w1200`;
+    }
 
-// ==============================
-// MENAMPILKAN FOTO
-// ==============================
+    return imageUrl;
+  }
 
-const galleryGrid = document.getElementById("galleryGrid");
+  // Menampilkan foto ke HTML
+  function renderWeddingGallery(data) {
+    if (!data) {
+      console.warn("Data galeri belum tersedia.");
+      return;
+    }
 
-galleryPhotos.forEach(function (photo) {
-  const item = document.createElement("div");
+    galleryConfig.forEach(function (photo) {
+      const image = document.getElementById(photo.id);
 
-  item.className = "gallery-item";
+      if (!image) {
+        console.warn("Elemen galeri tidak ditemukan:", photo.id);
+        return;
+      }
 
-  const image = document.createElement("img");
+      const photoUrl = data[photo.key];
 
-  image.src = photo.image;
+      if (!photoUrl || !String(photoUrl).trim()) {
+        console.warn("URL foto belum diisi:", photo.key);
+        return;
+      }
 
-  image.alt = photo.title;
+      const imageUrl = convertImageUrl(photoUrl);
 
-  image.loading = "lazy";
+      image.alt = photo.title;
+      image.loading = "lazy";
+      image.referrerPolicy = "no-referrer";
 
-  image.onerror = function () {
-    this.style.display = "none";
-  };
+      image.onload = function () {
+        image.style.display = "block";
 
-  item.appendChild(image);
+        console.log("Galeri berhasil dimuat:", photo.id);
+      };
 
-  galleryGrid.appendChild(item);
-});
+      image.onerror = function () {
+        console.error("Galeri gagal dimuat:", photo.id, imageUrl);
+      };
+
+      image.src = imageUrl;
+    });
+  }
+
+  // Supaya bisa dipanggil dari script.js
+  window.renderWeddingGallery = renderWeddingGallery;
+})();

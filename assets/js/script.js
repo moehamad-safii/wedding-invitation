@@ -1,20 +1,22 @@
-/* =========================================
-   GOOGLE SHEETS API
-========================================= */
+/* =====================================================
+   GOOGLE SHEETS API CONFIGURATION
+===================================================== */
 
-// URL API diambil dari parameter ?api=
-// URL API Google Apps Script
-const API_URL = "https://script.google.com/macros/s/AKfycbwNzU35B1q2CqiL3LerZj-g4Wk0_vYYYu1d9ugrlt815Y6rscz5sJQRS-NZlnJDlLQB/exec";
+const API_URL =
+  "https://script.google.com/macros/s/AKfycbwNzU35B1q2CqiL3LerZj-g4Wk0_vYYYu1d9ugrlt815Y6rscz5sJQRS-NZlnJDlLQB/exec";
 
-// Mengambil parameter nama tamu
 const params = new URLSearchParams(window.location.search);
+
 let weddingData = {};
 
-// Mengambil data menggunakan JSONP
+/* =====================================================
+   GET WEDDING DATA - JSONP
+===================================================== */
+
 function getWeddingData() {
   return new Promise((resolve, reject) => {
     if (!API_URL) {
-      reject(new Error("URL API belum dimasukkan ke alamat website."));
+      reject(new Error("URL API belum tersedia."));
       return;
     }
 
@@ -58,9 +60,9 @@ function getWeddingData() {
   });
 }
 
-/* =========================================
+/* =====================================================
    HELPER FUNCTIONS
-========================================= */
+===================================================== */
 
 function setText(id, value) {
   const element = document.getElementById(id);
@@ -76,41 +78,47 @@ function setText(id, value) {
   }
 }
 
+/* =====================================================
+   IMAGE HELPER
+===================================================== */
+
+function getImageUrl(value) {
+  if (!value) return "";
+
+  let imageUrl = String(value).trim();
+
+  const driveFileMatch = imageUrl.match(
+    /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/,
+  );
+
+  const driveIdMatch = imageUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+
+  if (driveFileMatch) {
+    imageUrl = `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w1200`;
+  } else if (imageUrl.includes("drive.google.com/thumbnail") && driveIdMatch) {
+    imageUrl = `https://drive.google.com/thumbnail?id=${driveIdMatch[1]}&sz=w1200`;
+  }
+
+  const isBase64 = /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(imageUrl);
+
+  const isWebUrl = /^https?:\/\//i.test(imageUrl);
+
+  if (!isBase64 && !isWebUrl) {
+    console.warn("Format foto tidak valid:", imageUrl);
+    return "";
+  }
+
+  return imageUrl;
+}
+
 function setImage(id, value) {
   const img = document.getElementById(id);
 
   if (!img || !value) return;
 
-  let imageUrl = String(value).trim();
+  const imageUrl = getImageUrl(value);
 
-  // Ubah link Google Drive menjadi URL thumbnail gambar.
-  // File Google Drive harus disetel:
-  // Anyone with the link - Viewer.
-  const driveFileMatch = imageUrl.match(
-    /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/,
-  );
-
-  const driveThumbnailMatch = imageUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-
-  if (driveFileMatch) {
-    imageUrl = `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w1200`;
-  } else if (
-    imageUrl.includes("drive.google.com/thumbnail") &&
-    driveThumbnailMatch
-  ) {
-    imageUrl = `https://drive.google.com/thumbnail?id=${driveThumbnailMatch[1]}&sz=w1200`;
-  }
-
-  const isBase64Image = /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(
-    imageUrl,
-  );
-
-  const isWebUrl = /^https?:\/\//i.test(imageUrl);
-
-  if (!isBase64Image && !isWebUrl) {
-    console.warn("Format foto tidak valid:", id, imageUrl);
-    return;
-  }
+  if (!imageUrl) return;
 
   img.onload = function () {
     img.style.display = "block";
@@ -125,12 +133,14 @@ function setImage(id, value) {
   img.src = imageUrl;
 }
 
+/* =====================================================
+   SAFE LINK
+===================================================== */
+
 function setSafeLink(id, url) {
   const element = document.getElementById(id);
 
-  if (!element || !url) {
-    return;
-  }
+  if (!element || !url) return;
 
   try {
     const parsedUrl = new URL(url);
@@ -139,20 +149,80 @@ function setSafeLink(id, url) {
       element.href = parsedUrl.href;
     }
   } catch (error) {
-    console.warn("URL lokasi tidak valid:", url);
+    console.warn("URL tidak valid:", url);
   }
 }
 
+/* =====================================================
+   DATE HELPER
+   Mendukung DD-MM-YYYY dan YYYY-MM-DD
+===================================================== */
+
+function normalizeDate(dateString) {
+  if (!dateString) return "";
+
+  const value = String(dateString).trim();
+
+  let day, month, year;
+  let match;
+
+  // Format YYYY-MM-DD
+  match = value.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+
+  if (match) {
+    year = Number(match[1]);
+    month = Number(match[2]);
+    day = Number(match[3]);
+  } else {
+    // Format DD-MM-YYYY atau DD/MM/YYYY
+    match = value.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+
+    if (match) {
+      day = Number(match[1]);
+      month = Number(match[2]);
+      year = Number(match[3]);
+    } else {
+      const parsed = new Date(value);
+
+      if (isNaN(parsed.getTime())) return "";
+
+      day = parsed.getDate();
+      month = parsed.getMonth() + 1;
+      year = parsed.getFullYear();
+    }
+  }
+
+  const date = new Date(year, month - 1, day);
+
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return "";
+  }
+
+  return (
+    `${year}-` +
+    `${String(month).padStart(2, "0")}-` +
+    `${String(day).padStart(2, "0")}`
+  );
+}
+
+function getDateObject(dateString) {
+  const normalized = normalizeDate(dateString);
+
+  if (!normalized) return null;
+
+  const [year, month, day] = normalized.split("-").map(Number);
+
+  return new Date(year, month - 1, day);
+}
+
 function formatDate(dateString) {
-  if (!dateString) {
-    return "";
-  }
+  const date = getDateObject(dateString);
 
-  const date = new Date(dateString + "T00:00:00");
-
-  if (isNaN(date.getTime())) {
-    return "";
-  }
+  if (!date) return "";
 
   return new Intl.DateTimeFormat("id-ID", {
     day: "numeric",
@@ -162,15 +232,9 @@ function formatDate(dateString) {
 }
 
 function formatHeroDate(dateString) {
-  if (!dateString) {
-    return "";
-  }
+  const date = getDateObject(dateString);
 
-  const date = new Date(dateString + "T00:00:00");
-
-  if (isNaN(date.getTime())) {
-    return "";
-  }
+  if (!date) return "";
 
   return new Intl.DateTimeFormat("id-ID", {
     weekday: "long",
@@ -183,63 +247,47 @@ function formatHeroDate(dateString) {
 }
 
 function formatShortDate(dateString) {
-  if (!dateString) {
-    return "";
-  }
+  const normalized = normalizeDate(dateString);
 
-  const date = new Date(dateString + "T00:00:00");
+  if (!normalized) return "";
 
-  if (isNaN(date.getTime())) {
-    return "";
-  }
+  const [year, month, day] = normalized.split("-");
 
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const year = String(date.getFullYear()).slice(-2);
-
-  return `${day}.${month}.${year}`;
+  return `${day}.${month}.${year.slice(-2)}`;
 }
 
 function formatOpeningDate(dateString) {
-  if (!dateString) {
-    return "";
-  }
+  const normalized = normalizeDate(dateString);
 
-  const date = new Date(dateString + "T00:00:00");
+  if (!normalized) return "";
 
-  if (isNaN(date.getTime())) {
-    return "";
-  }
-
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const year = date.getFullYear();
+  const [year, month, day] = normalized.split("-");
 
   return `${day} . ${month} . ${year}`;
 }
 
 function formatTime(timeString) {
-  if (!timeString) {
-    return "";
-  }
+  if (!timeString) return "";
 
   return String(timeString)
     .replace(/:/g, ".")
     .replace(/\s*-\s*/g, " - ");
 }
 
-/* =========================================
-   APPLY GOOGLE SHEETS DATA TO INVITATION
-========================================= */
+/* =====================================================
+   APPLY GOOGLE SHEETS DATA
+===================================================== */
 
 function applyWeddingData() {
-  const groom = weddingData.groomName || "Alex";
-  const bride = weddingData.brideName || "Amanda";
+  const groom = weddingData.groomName || "";
+  const bride = weddingData.brideName || "";
 
   const weddingDate = weddingData.weddingDate || "";
 
   // Judul halaman
-  document.title = `Undangan Pernikahan ${groom} & ${bride}`;
+  if (groom || bride) {
+    document.title = `Undangan Pernikahan ${groom} & ${bride}`;
+  }
 
   // Nama mempelai
   setText("openingGroom", groom);
@@ -261,18 +309,22 @@ function applyWeddingData() {
     setText("introDate", formatShortDate(weddingDate));
   }
 
-  // Deskripsi undangan
+  // Deskripsi
   setText("weddingDescription", weddingData.description);
 
   // Foto mempelai
   setImage("groomImage", weddingData.groomPhoto);
   setImage("brideImage", weddingData.bridePhoto);
 
-  // Foto galeri
-  setImage("galleryImage1", weddingData.galleryPhoto1);
-  setImage("galleryImage2", weddingData.galleryPhoto2);
-  setImage("galleryImage3", weddingData.galleryPhoto3);
-  setImage("galleryImage4", weddingData.galleryPhoto4);
+  // Foto galeri dari gallery.js
+  if (typeof window.renderWeddingGallery === "function") {
+    window.renderWeddingGallery(weddingData);
+  } else {
+    setImage("galleryImage1", weddingData.galleryPhoto1);
+    setImage("galleryImage2", weddingData.galleryPhoto2);
+    setImage("galleryImage3", weddingData.galleryPhoto3);
+    setImage("galleryImage4", weddingData.galleryPhoto4);
+  }
 
   // Nama lengkap
   setText("groomDisplay", groom);
@@ -333,23 +385,18 @@ function applyWeddingData() {
   startCountdown();
 }
 
-/* =========================================
-   GUEST NAME FROM WHATSAPP LINK
-========================================= */
+/* =====================================================
+   GUEST NAME
+===================================================== */
 
 function setGuestName() {
-  const params = new URLSearchParams(window.location.search);
   const guest = params.get("to");
 
-  if (!guest) {
-    return;
-  }
+  if (!guest) return;
 
   const safeGuest = guest.trim().slice(0, 100);
 
-  if (!safeGuest) {
-    return;
-  }
+  if (!safeGuest) return;
 
   setText("guest-name", safeGuest);
 
@@ -360,19 +407,16 @@ function setGuestName() {
   }
 }
 
-/* =========================================
-   WEDDING MUSIC PLAYER
-========================================= */
+/* =====================================================
+   WEDDING MUSIC
+===================================================== */
 
 let weddingAudio = null;
 let musicButton = null;
 let musicIcon = null;
 
-// Memperbarui tampilan tombol musik
 function updateMusicButton() {
-  if (!weddingAudio || !musicButton || !musicIcon) {
-    return;
-  }
+  if (!weddingAudio || !musicButton || !musicIcon) return;
 
   const isPlaying = !weddingAudio.paused;
 
@@ -388,7 +432,6 @@ function updateMusicButton() {
   musicButton.setAttribute("title", isPlaying ? "Jeda musik" : "Putar musik");
 }
 
-// Memutar musik
 async function playWeddingMusic() {
   if (!weddingAudio) {
     console.error("Audio belum diinisialisasi.");
@@ -398,27 +441,23 @@ async function playWeddingMusic() {
   try {
     await weddingAudio.play();
     updateMusicButton();
-    console.log("Musik berhasil diputar.");
   } catch (error) {
-    console.error("Musik gagal diputar:", error.name, error.message);
+    console.error("Musik gagal diputar:", error);
   }
 }
 
-// Mengatur pemutar musik
 function setupMusic() {
   weddingAudio = document.getElementById("weddingMusic");
   musicButton = document.getElementById("musicToggle");
   musicIcon = document.getElementById("musicIcon");
 
   if (!weddingAudio || !musicButton || !musicIcon) {
-    console.error("Elemen musik tidak ditemukan di HTML.");
+    console.warn("Elemen musik tidak ditemukan.");
     return;
   }
 
-  // Ambil alamat musik dari Google Sheets
   let musicUrl = String(weddingData.musicUrl || "").trim();
 
-  // Gunakan file lokal jika URL belum diisi
   if (!musicUrl) {
     musicUrl = "assets/musik/lagu.mp3";
   }
@@ -432,10 +471,6 @@ function setupMusic() {
       throw new Error("Protokol URL tidak didukung.");
     }
   } catch (error) {
-    console.warn(
-      "URL musik tidak valid. Menggunakan file lokal assets/musik/lagu.mp3.",
-    );
-
     parsedUrl = new URL("assets/musik/lagu.mp3", window.location.href);
   }
 
@@ -447,15 +482,12 @@ function setupMusic() {
   musicButton.hidden = false;
   musicButton.style.display = "flex";
 
-  console.log("Alamat musik:", weddingAudio.src);
-
   musicIcon.textContent = "♫";
 
   weddingAudio.addEventListener("play", updateMusicButton);
   weddingAudio.addEventListener("pause", updateMusicButton);
   weddingAudio.addEventListener("ended", updateMusicButton);
 
-  // Tombol play/pause
   musicButton.onclick = function () {
     if (weddingAudio.paused) {
       playWeddingMusic();
@@ -465,36 +497,30 @@ function setupMusic() {
   };
 
   updateMusicButton();
-
-  console.log("Pemutar musik berhasil diinisialisasi.");
-  console.log("Sumber musik:", weddingAudio.src);
 }
 
-/* =========================================
+/* =====================================================
    OPEN INVITATION
-========================================= */
+===================================================== */
 
 function setupOpening() {
   const openButton = document.getElementById("openInvitation");
   const openingScreen = document.getElementById("openingScreen");
 
-  if (!openButton || !openingScreen) {
-    return;
-  }
+  if (!openButton || !openingScreen) return;
 
   openButton.addEventListener("click", function () {
     openingScreen.classList.add("hide");
 
     document.body.classList.remove("no-scroll");
 
-    // Musik dimulai setelah tamu membuka undangan
     playWeddingMusic();
   });
 }
 
-/* =========================================
+/* =====================================================
    COUNTDOWN
-========================================= */
+===================================================== */
 
 let countdownInterval = null;
 
@@ -503,32 +529,29 @@ function startCountdown() {
     clearInterval(countdownInterval);
   }
 
-  const targetDate = weddingData.akadDate || weddingData.weddingDate;
+  const targetDate = normalizeDate(
+    weddingData.akadDate || weddingData.weddingDate,
+  );
 
   if (!targetDate) {
+    console.warn("Tanggal countdown belum tersedia atau tidak valid.");
     return;
   }
 
-  const targetTime = weddingData.akadTime || "08:00";
-  const timeParts = targetTime.split(":");
+  const targetTime = String(weddingData.akadTime || "08:00");
+  const timeMatch = targetTime.match(/^(\d{1,2}):(\d{2})/);
 
-  const hour = parseInt(timeParts[0], 10) || 0;
-  const minute = parseInt(timeParts[1], 10) || 0;
+  const hour = timeMatch ? Number(timeMatch[1]) : 8;
+  const minute = timeMatch ? Number(timeMatch[2]) : 0;
 
   const target = new Date(
-    `${targetDate}T${String(hour).padStart(2, "0")}:${String(minute).padStart(
-      2,
-      "0",
-    )}:00+07:00`,
+    `${targetDate}T${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00+07:00`,
   ).getTime();
 
-  if (isNaN(target)) {
-    return;
-  }
+  if (isNaN(target)) return;
 
   function updateCountdown() {
-    const now = Date.now();
-    const difference = target - now;
+    const difference = target - Date.now();
 
     if (difference <= 0) {
       setText("days", "00");
@@ -559,16 +582,14 @@ function startCountdown() {
   countdownInterval = setInterval(updateCountdown, 1000);
 }
 
-/* =========================================
+/* =====================================================
    COPY BANK ACCOUNT
-========================================= */
+===================================================== */
 
 async function copyAccount() {
   const accountElement = document.getElementById("accountNumber");
 
-  if (!accountElement) {
-    return;
-  }
+  if (!accountElement) return;
 
   const accountNumber = accountElement.textContent.trim();
 
@@ -581,7 +602,6 @@ async function copyAccount() {
     await navigator.clipboard.writeText(accountNumber);
     alert("Nomor rekening berhasil disalin!");
   } catch (error) {
-    // Fallback untuk browser yang tidak mendukung Clipboard API
     const temporaryInput = document.createElement("textarea");
 
     temporaryInput.value = accountNumber;
@@ -589,17 +609,16 @@ async function copyAccount() {
     temporaryInput.style.opacity = "0";
 
     document.body.appendChild(temporaryInput);
-
     temporaryInput.select();
 
     try {
       const success = document.execCommand("copy");
 
-      if (success) {
-        alert("Nomor rekening berhasil disalin!");
-      } else {
-        alert("Tidak dapat menyalin nomor rekening.");
-      }
+      alert(
+        success
+          ? "Nomor rekening berhasil disalin!"
+          : "Tidak dapat menyalin nomor rekening.",
+      );
     } catch (copyError) {
       alert("Tidak dapat menyalin nomor rekening.");
     }
@@ -608,12 +627,11 @@ async function copyAccount() {
   }
 }
 
-// Agar tombol onclick di HTML dapat memanggil fungsi ini
 window.copyAccount = copyAccount;
 
-/* =========================================
+/* =====================================================
    RSVP GOOGLE SHEETS
-========================================= */
+===================================================== */
 
 function setupRSVP() {
   const form = document.getElementById("rsvpForm");
@@ -633,15 +651,6 @@ function setupRSVP() {
       if (message) {
         message.textContent = "Mohon lengkapi nama dan kehadiran.";
       }
-
-      return;
-    }
-
-    if (!API_URL) {
-      if (message) {
-        message.textContent = "URL API belum tersedia.";
-      }
-
       return;
     }
 
@@ -663,8 +672,6 @@ function setupRSVP() {
         ucapan: note,
       });
 
-      // Mengirim data ke Google Apps Script.
-      // no-cors berarti respons tidak dapat dibaca browser.
       await fetch(API_URL, {
         method: "POST",
         mode: "no-cors",
@@ -692,20 +699,23 @@ function setupRSVP() {
   });
 }
 
-/* =========================================
+/* =====================================================
    INITIALIZATION
-========================================= */
+===================================================== */
 
 document.addEventListener("DOMContentLoaded", async function () {
   document.body.classList.add("no-scroll");
 
+  // Nama tamu bisa ditampilkan lebih awal
+  setGuestName();
+
   try {
-    // Ambil data dari Google Sheets
+    // Ambil data Google Sheets
     weddingData = await getWeddingData();
 
     console.log("Data Google Sheets berhasil dimuat:", weddingData);
 
-    // Terapkan data ke website
+    // Terapkan seluruh data undangan
     applyWeddingData();
   } catch (error) {
     console.error("Gagal memuat data undangan:", error);
@@ -713,15 +723,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     alert("Data undangan gagal dimuat. Periksa URL API dan koneksi.");
   }
 
-  // Nama tamu
-  setGuestName();
-
-  // Musik
   setupMusic();
-
-  // Tombol buka undangan
   setupOpening();
-
-  // RSVP
   setupRSVP();
 });
