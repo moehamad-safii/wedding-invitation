@@ -996,3 +996,274 @@ button {
         height: 45px;
     }
 }
+
+/* TOMBOL TAMBAH KE KALENDER */
+
+.calendar-button-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+.event-calendar-button {
+    padding: 15px 30px;
+    border: 1px solid #b89b5e;
+    background: transparent;
+    color: #b89b5e;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.event-calendar-button:hover {
+    background: #b89b5e;
+    color: #171714;
+    transform: translateY(-3px);
+}
+
+/* =====================================================
+   WISHES / UCAPAN DAN DOA
+===================================================== */
+
+.wishes-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 55px auto 0;
+    padding: 0 20px;
+}
+
+.wishes-container .section-heading {
+    margin-bottom: 30px;
+}
+
+.wishes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.wish-item {
+    padding: 20px 24px;
+    background: rgba(184, 155, 94, 0.06);
+    border: 1px solid rgba(184, 155, 94, 0.25);
+    text-align: center;
+    animation: wishFadeIn 0.5s ease;
+}
+
+.wish-text {
+    margin: 0;
+    color: #e5dfd2;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.wishes-loading,
+.wishes-empty {
+    color: #aaa18f;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    text-align: center;
+    font-style: italic;
+}
+
+@keyframes wishFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 576px) {
+    .wishes-container {
+        margin-top: 40px;
+        padding: 0 16px;
+    }
+
+    .wish-item {
+        padding: 16px 18px;
+    }
+
+    .wish-text {
+        font-size: 12px;
+    }
+}
+
+
+/* =====================================================
+   LUXURY AESTHETIC ENHANCEMENT
+   Tambahan aman - tidak mengganti layout asli
+===================================================== */
+
+/* Transisi halus */
+.nav-links a,
+.open-button,
+.hero-button,
+.event-card,
+.event-calendar-button,
+.submit-button,
+.copy-button,
+.gallery-grid img,
+.person img {
+    transition: all 0.4s ease;
+}
+
+/* Navbar lebih elegan */
+.navbar {
+    transition: box-shadow 0.4s ease,
+                background 0.4s ease;
+}
+
+/* Efek hover foto mempelai */
+.person img {
+    transition: transform 0.6s ease,
+                filter 0.6s ease;
+}
+
+.person img:hover {
+    transform: translateY(-5px);
+    filter: grayscale(0%);
+}
+
+/* Efek hover galeri */
+.gallery-grid img {
+    transition: transform 0.6s ease,
+                filter 0.6s ease;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.025);
+    filter: brightness(1.05);
+}
+
+/* Kartu acara lebih elegan */
+.event-card {
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+    box-shadow: 0 18px 35px rgba(23, 23, 20, 0.09);
+}
+
+/* Countdown lebih hidup */
+.countdown-item {
+    transition: transform 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.countdown-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold-light);
+}
+
+/* Tombol lebih responsif */
+.open-button:hover,
+.hero-button:hover,
+.event-calendar-button:hover,
+.submit-button:hover,
+.copy-button:hover {
+    transform: translateY(-3px);
+}
+
+/* Kartu hadiah */
+.bank-card {
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+.bank-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+}
+
+/* Ucapan lebih mudah dibaca */
+.wish-item {
+    background: rgba(185, 154, 100, 0.09);
+    border-color: rgba(185, 154, 100, 0.3);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.wish-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(23, 23, 20, 0.06);
+}
+
+.wish-text {
+    color: var(--text);
+}
+
+.wishes-loading,
+.wishes-empty {
+    color: var(--muted);
+}
+
+/* Animasi scroll - hanya untuk browser yang mendukung */
+@supports (animation-timeline: view()) {
+    .section-padding {
+        animation: sectionReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 25%;
+    }
+
+    @keyframes sectionReveal {
+        from {
+            opacity: 0.5;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* Menghormati pengaturan pengguna yang mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+    .person img,
+    .gallery-grid img,
+    .event-card,
+    .countdown-item,
+    .bank-card,
+    .wish-item,
+    .open-button,
+    .hero-button {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+/* =========================================
+   PROTEKSI GALERI
+========================================= */
+
+.gallery-grid img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+}
+
+/* Mencegah seleksi teks pada galeri */
+.gallery-grid {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+

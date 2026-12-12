@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -37,7 +36,6 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
-
 <body>
 
     <!-- COVER UNDANGAN -->
@@ -68,7 +66,7 @@
     <!-- NAVBAR -->
     <nav class="navbar">
         <a href="#home" class="nav-logo">
-            <span id="navGroom">A</span>
+            <span id="navGroom">I</span>
             <span>&</span>
             <span id="navBride">A</span>
         </a>
@@ -151,12 +149,10 @@
                 <h3 id="groomDisplay"></h3>
 
                 <p class="person-detail" id="groomParents">
-                    Putra dari 
+                    Putra dari
                 </p>
 
-                <p class="person-social" id="groomSocial">
-                    
-                </p>
+                <p class="person-social" id="groomSocial"></p>
             </div>
 
             <div class="couple-symbol">&</div>
@@ -174,12 +170,10 @@
                 <h3 id="brideDisplay"></h3>
 
                 <p class="person-detail" id="brideParents">
-                    Putri dari 
+                    Putri dari
                 </p>
 
-                <p class="person-social" id="brideSocial">
-                    
-                </p>
+                <p class="person-social" id="brideSocial"></p>
             </div>
 
         </div>
@@ -211,8 +205,22 @@
                 <span id="seconds">00</span>
                 <p>Detik</p>
             </div>
+     
         </div>
+
+        <!-- TOMBOL TAMBAH KE KALENDER -->
+        <div class="calendar-button-wrapper">
+            <button
+                type="button"
+                class="event-calendar-button"
+                onclick="addToCalendar()"
+            >
+                ♡ TAMBAH KE KALENDER
+            </button>
+        </div>
+
     </section>
+
 
 
     <!-- EVENT -->
@@ -231,7 +239,6 @@
                 <h3>Akad Nikah</h3>
 
                 <p id="akadDisplayDate">26 Desember 2026</p>
-
                 <p id="akadDisplayTime">11.00</p>
 
                 <div class="gold-line"></div>
@@ -263,7 +270,6 @@
                 <h3>Resepsi</h3>
 
                 <p id="receptionDisplayDate">20 Desember 2026</p>
-
                 <p id="receptionDisplayTime">11.00 - 14.00 WIB</p>
 
                 <div class="gold-line"></div>
@@ -291,41 +297,39 @@
     </section>
 
 
-    
-<!-- GALLERY -->
-<section class="gallery section-padding" id="gallery">
-    <div class="section-heading">
-        <p class="section-subtitle">OUR MOMENTS</p>
-        <h2 class="section-title">Galeri</h2>
-    </div>
+    <!-- GALLERY -->
+    <section class="gallery section-padding" id="gallery">
+        <div class="section-heading">
+            <p class="section-subtitle">OUR MOMENTS</p>
+            <h2 class="section-title">Galeri</h2>
+        </div>
 
-    <div class="gallery-grid">
-        <img
-            id="galleryImage1"
-            src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900"
-            alt="Foto pernikahan 1"
-        >
+        <div class="gallery-grid">
+            <img
+                id="galleryImage1"
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900"
+                alt="Foto pernikahan 1"
+            >
 
-        <img
-            id="galleryImage2"
-            src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900"
-            alt="Foto pernikahan 2"
-        >
+            <img
+                id="galleryImage2"
+                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900"
+                alt="Foto pernikahan 2"
+            >
 
-        <img
-            id="galleryImage3"
-            src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900"
-            alt="Foto pernikahan 3"
-        >
+            <img
+                id="galleryImage3"
+                src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900"
+                alt="Foto pernikahan 3"
+            >
 
-        <img
-            id="galleryImage4"
-            src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=900"
-            alt="Foto pernikahan 4"
-        >
-    </div>
-</section>
-
+            <img
+                id="galleryImage4"
+                src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=900"
+                alt="Foto pernikahan 4"
+            >
+        </div>
+    </section>
 
 
     <!-- RSVP -->
@@ -391,6 +395,18 @@
 
             <p id="rsvpMessage" class="rsvp-message"></p>
         </form>
+
+        <!-- DAFTAR UCAPAN -->
+        <div class="wishes-container">
+            <div class="section-heading">
+                <p class="section-subtitle">WISHES & PRAYERS</p>
+                <h2 class="section-title">Ucapan dan Doa</h2>
+            </div>
+
+            <div id="wishesList" class="wishes-list">
+                <p class="wishes-loading">Memuat ucapan...</p>
+            </div>
+        </div>
     </section>
 
 
@@ -443,11 +459,13 @@
         <div class="gold-line"></div>
 
         <h2 class="closing-names">
-            <span id="footerGroom">Alex</span>
+            <span id="footerGroom">Iqfal</span>
             <span>&</span>
-            <span id="footerBride">Amanda</span>
+            <span id="footerBride">Anisya</span>
         </h2>
     </section>
+
+
     <!-- WEDDING MUSIC PLAYER -->
     <audio id="weddingMusic" loop preload="auto"></audio>
 
@@ -461,17 +479,16 @@
         <span id="musicIcon">♫</span>
     </button>
 
+
     <!-- FOOTER -->
     <footer class="footer">
         <p>© 2026 Wedding Invitation by Moehamad Safii</p>
         <p>Made with Love</p>
     </footer>
 
-    <!-- JAVASCRIPT -->
-    <script src="assets/js/script.js?v=20261212"></script>
 
-</body>
-</html>
+    <!-- JAVASCRIPT -->
+    <script src="assets/js/script.js?v=20261213"></script>
 
 </body>
 </html>
