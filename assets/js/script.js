@@ -304,33 +304,43 @@ function formatTime(value) {
 
   return time;
 }
+
 /* =====================================================
    APPLY GOOGLE SHEETS DATA
 ===================================================== */
 
 function applyWeddingData() {
+  // Nama lengkap dari Google Sheets
   const groom = weddingData.groomName || "";
   const bride = weddingData.brideName || "";
 
+  // Nama panggilan dari Google Sheets
+  // Jika kosong, otomatis menggunakan nama lengkap.
+  const groomNickname = weddingData.groomNickname || groom;
+  const brideNickname = weddingData.brideNickname || bride;
+
   const weddingDate = weddingData.weddingDate || "";
 
-  // Judul halaman
-  if (groom || bride) {
-    document.title = `Undangan Pernikahan ${groom} & ${bride}`;
+  // Judul halaman menggunakan nama panggilan
+  if (groomNickname || brideNickname) {
+    document.title = `Undangan Pernikahan ${groomNickname} & ${brideNickname}`;
   }
 
-  // Nama mempelai
-  setText("openingGroom", groom);
-  setText("openingBride", bride);
+  // COVER: nama panggilan
+  setText("openingGroom", groomNickname);
+  setText("openingBride", brideNickname);
 
-  setText("heroGroom", groom);
-  setText("heroBride", bride);
+  // HERO: nama panggilan
+  setText("heroGroom", groomNickname);
+  setText("heroBride", brideNickname);
 
-  setText("footerGroom", groom);
-  setText("footerBride", bride);
+  // NAVBAR: inisial nama panggilan
+  setText("navGroom", groomNickname.charAt(0));
+  setText("navBride", brideNickname.charAt(0));
 
-  setText("navGroom", groom.charAt(0));
-  setText("navBride", bride.charAt(0));
+  // FOOTER: nama panggilan
+  setText("footerGroom", groomNickname);
+  setText("footerBride", brideNickname);
 
   // Tanggal utama
   if (weddingDate) {
@@ -356,7 +366,7 @@ function applyWeddingData() {
     setImage("galleryImage4", weddingData.galleryPhoto4);
   }
 
-  // Nama lengkap
+  // NAMA LENGKAP: hanya di bawah foto mempelai
   setText("groomDisplay", groom);
   setText("brideDisplay", bride);
 
