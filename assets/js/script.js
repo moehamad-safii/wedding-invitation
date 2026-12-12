@@ -166,7 +166,7 @@ function normalizeDate(dateString) {
   let match;
 
   // Format YYYY-MM-DD
-  match = value.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  match = value.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
 
   if (match) {
     year = Number(match[1]);
@@ -417,6 +417,90 @@ function applyWeddingData() {
 
   // Countdown
   startCountdown();
+
+  /* =====================================================
+   TAMBAH KE KALENDER - GOOGLE CALENDAR
+===================================================== */
+
+  function addToCalendar() {
+    const dateValue = weddingData.akadDate || weddingData.weddingDate;
+
+    if (!dateValue) {
+      alert(
+        "Tanggal acara belum tersedia. Periksa pengaturan tanggal di Google Sheets.",
+      );
+      return;
+    }
+
+    const normalized = normalizeDate(dateValue);
+
+    if (!normalized) {
+      alert("Format tanggal acara tidak valid.");
+      return;
+    }
+
+    const timeValue = String(weddingData.akadTime || "08:00");
+    const timeMatch = timeValue.match(/^(\d{1,2}):(\d{2})/);
+
+    const hour = timeMatch ? Number(timeMatch[1]) : 8;
+    const minute = timeMatch ? Number(timeMatch[2]) : 0;
+
+    const [year, month, day] = normalized.split("-").map(Number);
+
+    // Waktu acara menggunakan zona waktu lokal Semarang (WIB).
+    const start = new Date(year, month - 1, day, hour, minute);
+    const end = new Date(start.getTime() + 60 * 60 * 1000);
+
+    function formatCalendarDate(date) {
+      const pad = (value) => String(value).padStart(2, "0");
+
+      return (
+        date.getFullYear() +
+        pad(date.getMonth() + 1) +
+        pad(date.getDate()) +
+        "T" +
+        pad(date.getHours()) +
+        pad(date.getMinutes()) +
+        "00"
+      );
+    }
+
+    const groom =
+      weddingData.groomNickname || weddingData.groomName || "Mempelai Pria";
+    const bride =
+      weddingData.brideNickname || weddingData.brideName || "Mempelai Wanita";
+
+    const title = `Akad Nikah ${groom} & ${bride}`;
+
+    const location = [
+      weddingData.akadVenue || "",
+      weddingData.akadAddress || "",
+    ]
+      .filter(Boolean)
+      .join(", ");
+
+    const details =
+      "Menghadiri acara pernikahan " + groom + " & " + bride + ".";
+
+    const calendarUrl =
+      "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" +
+      encodeURIComponent(title) +
+      "&dates=" +
+      formatCalendarDate(start) +
+      "/" +
+      formatCalendarDate(end) +
+      "&ctz=Asia%2FJakarta" +
+      "&details=" +
+      encodeURIComponent(details) +
+      "&location=" +
+      encodeURIComponent(location);
+
+    // Membuka halaman pembuatan acara Google Calendar.
+    window.open(calendarUrl, "_blank");
+  }
+
+  window.addToCalendar = addToCalendar;
 }
 
 /* =====================================================
