@@ -995,3 +995,24 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
+
+
+/* =====================================
+   PERLINDUNGAN FOTO DARI AKSI KASUAL
+===================================== */
+
+document.addEventListener("contextmenu", function (event) {
+    if (event.target.closest("img")) {
+        event.preventDefault();
+    }
+});
+
+document.addEventListener("dragstart", function (event) {
+    if (event.target.closest("img")) {
+        event.preventDefault();
+    }
+});
+
+document.querySelectorAll("img").forEach(function (img) {
+    img.setAttribute("draggable", "false");
+});

@@ -1477,3 +1477,52 @@ button {
 }
 
 
+/* =====================================
+   PERBAIKAN KONTRAS UCAPAN & DOA
+===================================== */
+
+#wishesList {
+    color: #f5eee2;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Kartu ucapan */
+#wishesList > div {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(212, 175, 105, 0.4);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* Semua teks di dalam ucapan */
+#wishesList > div,
+#wishesList > div * {
+    color: #f5eee2 !important;
+    opacity: 1 !important;
+    text-shadow: none;
+}
+
+/* Nama pengirim */
+#wishesList > div strong,
+#wishesList > div b {
+    color: #e4c58a !important;
+    font-weight: 700;
+}
+
+/* Isi pesan */
+#wishesList > div p {
+    color: #fffaf2 !important;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+/* Tampilan saat ucapan belum tersedia */
+#wishesList .wishes-loading {
+    color: #e8dcc8;
+    font-weight: 500;
+}
+
+
