@@ -340,7 +340,7 @@ function applyWeddingData() {
   if (weddingDate) {
     setText("openingDate", formatOpeningDate(weddingDate));
     setText("heroDate", formatHeroDate(weddingDate));
-    setText("introDate", formatShortDate(weddingDate));
+   setText("introDate", formatIntroDate(weddingDate));
   }
 
   // Deskripsi
@@ -975,44 +975,50 @@ document.addEventListener("DOMContentLoaded", async function () {
   setupMusic();
 });
 
-
 /* =========================================
    PROTEKSI GALERI
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
-    const galleryImages = document.querySelectorAll(".gallery-grid img");
+  const galleryImages = document.querySelectorAll(".gallery-grid img");
 
-    galleryImages.forEach(function (img) {
-        img.setAttribute("draggable", "false");
+  galleryImages.forEach(function (img) {
+    img.setAttribute("draggable", "false");
 
-        img.addEventListener("contextmenu", function (event) {
-            event.preventDefault();
-        });
-
-        img.addEventListener("dragstart", function (event) {
-            event.preventDefault();
-        });
+    img.addEventListener("contextmenu", function (event) {
+      event.preventDefault();
     });
-});
 
+    img.addEventListener("dragstart", function (event) {
+      event.preventDefault();
+    });
+  });
+});
 
 /* =====================================
    PERLINDUNGAN FOTO DARI AKSI KASUAL
 ===================================== */
 
 document.addEventListener("contextmenu", function (event) {
-    if (event.target.closest("img")) {
-        event.preventDefault();
-    }
+  if (event.target.closest("img")) {
+    event.preventDefault();
+  }
 });
 
 document.addEventListener("dragstart", function (event) {
-    if (event.target.closest("img")) {
-        event.preventDefault();
-    }
+  if (event.target.closest("img")) {
+    event.preventDefault();
+  }
 });
 
 document.querySelectorAll("img").forEach(function (img) {
-    img.setAttribute("draggable", "false");
+  img.setAttribute("draggable", "false");
 });
+
+function formatIntroDate(dateString) {
+  const normalized = normalizeDate(dateString);
+  if (!normalized) return "";
+
+  const [year, month, day] = normalized.split("-");
+  return `${day}.${month}.${year}`;
+}

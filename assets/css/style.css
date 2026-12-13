@@ -1526,3 +1526,54 @@ button {
 }
 
 
+/* =========================================
+   FINAL FIX - UCAPAN DAN DOA RSVP
+========================================= */
+
+/* Area daftar ucapan */
+#wishesList.wishes-list {
+    background: transparent !important;
+    color: #30271f !important;
+}
+
+/* Kartu setiap ucapan */
+#wishesList .wish-item {
+    background: #fffdf8 !important;
+    border: 1px solid #d8c49f !important;
+    border-radius: 12px;
+    padding: 15px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Seluruh teks di kartu */
+#wishesList .wish-item,
+#wishesList .wish-item * {
+    color: #30271f !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+/* Isi ucapan */
+#wishesList .wish-item .wish-text {
+    color: #30271f !important;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 500 !important;
+    line-height: 1.7;
+}
+
+/* Nama pengirim jika menggunakan strong atau b */
+#wishesList .wish-item strong,
+#wishesList .wish-item b {
+    color: #96713c !important;
+    font-weight: 700 !important;
+}
+
+/* Loading dan ucapan kosong */
+#wishesList .wishes-loading,
+#wishesList .wishes-empty {
+    color: #665b4c !important;
+    font-weight: 500 !important;
+}
+
+
