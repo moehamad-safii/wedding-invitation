@@ -787,10 +787,14 @@ function addWishToList(wish, prepend = true) {
 }
 
 // Mengambil daftar ucapan dari Google Sheets.
+
+
 function loadWishes() {
   const list = document.getElementById("wishesList");
 
   if (!list || !API_URL) return;
+
+  list.innerHTML = '<p class="wishes-loading">Memuat ucapan...</p>';
 
   const callbackName = "wishesCallback_" + Date.now();
   const script = document.createElement("script");
@@ -799,39 +803,50 @@ function loadWishes() {
     delete window[callbackName];
     script.remove();
 
-    if (list.querySelector(".wishes-loading")) {
-      list.innerHTML = '<p class="wishes-empty">Ucapan belum dapat dimuat.</p>';
-    }
+    list.innerHTML = '<p class="wishes-empty">Ucapan belum dapat dimuat.</p>';
   }, 15000);
 
-  window[callbackName] = function (result) {
+  function cleanup() {
     clearTimeout(timeout);
     delete window[callbackName];
     script.remove();
+  }
 
-    list.innerHTML = "";
+  window[callbackName] = function (result) {
+    cleanup();
 
-    if (
-      !result ||
-      !result.success ||
-      !Array.isArray(result.data) ||
-      result.data.length === 0
-    ) {
+    if (!result || !result.success || !Array.isArray(result.data)) {
+      list.innerHTML = '<p class="wishes-empty">Ucapan belum dapat dimuat.</p>';
+      return;
+    }
+
+    list.replaceChildren();
+
+    if (result.data.length === 0) {
       list.innerHTML = '<p class="wishes-empty">Belum ada ucapan dan doa.</p>';
       return;
     }
 
     result.data.forEach(function (wish) {
-      addWishToList(wish, false);
+      const text = document.createElement("p");
+      text.className = "wish-text";
+
+      // Mendukung data berupa teks biasa maupun objek
+      text.textContent = typeof wish === "string" ? wish : wish.ucapan || "";
+
+      if (text.textContent.trim() !== "") {
+        const item = document.createElement("div");
+        item.className = "wish-item";
+        item.appendChild(text);
+        list.appendChild(item);
+      }
     });
   };
 
   script.onerror = function () {
-    clearTimeout(timeout);
-    delete window[callbackName];
-    script.remove();
-
-    list.innerHTML = '<p class="wishes-empty">Ucapan belum dapat dimuat.</p>';
+    cleanup();
+    list.innerHTML =
+      '<p class="wishes-empty">Gagal menghubungi Google Sheets.</p>';
   };
 
   const separator = API_URL.includes("?") ? "&" : "?";
@@ -839,14 +854,14 @@ function loadWishes() {
   script.src =
     API_URL +
     separator +
-    "action=getWishes" +
-    "&callback=" +
+    "action=getWishes&callback=" +
     encodeURIComponent(callbackName) +
     "&t=" +
     Date.now();
 
   document.body.appendChild(script);
 }
+
 
 /* =====================================================
    RSVP GOOGLE SHEETS
@@ -916,13 +931,10 @@ function setupRSVP() {
           "Permintaan RSVP telah dikirim. Terima kasih, " + name + "!";
       }
 
-      // Tampilkan ucapan baru saja.
-      // Tidak menampilkan nama, status, atau jumlah tamu.
-      if (note) {
-        addWishToList(note, true);
-      }
-
-      form.reset();
+      // Muat ulang ucapan dari Google Sheets.
+      setTimeout(function () {
+        loadWishes();
+      }, 1500);
 
       // Mengisi kembali nama tamu dari URL jika tersedia.
       setGuestName();
