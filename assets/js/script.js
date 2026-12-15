@@ -2,21 +2,16 @@
    GOOGLE SHEETS API CONFIGURATION
 ===================================================== */
 
-/* =====================================================
-   GOOGLE SHEETS API CONFIGURATION
-===================================================== */
-
-// Undangan utama
 const API_URL =
   "https://script.google.com/macros/s/AKfycbwNzU35B1q2CqiL3LerZj-g4Wk0_vYYYu1d9ugrlt815Y6rscz5sJQRS-NZlnJDlLQB/exec";
 
-// Undangan kedua (keluarga)
+// Undangan kedua
 const API_URL2 =
   "https://script.google.com/macros/s/AKfycbwjxeNcyWF60JSM9-Zm-EIgR9l6uMBvv0abxnxXya2pEe8m6eNbwk129UhcnVPYwzUndQ/exec";
 
-// Deteksi alamat undangan
+// Deteksi alamat undangan kedua
 const isUndanganKeluarga =
-  window.location.pathname.replace(/\/+$/, "") === "/keluarga";
+  window.location.pathname.replace(/\/+$/, "") === "/2";
 
 // Pilih API berdasarkan alamat
 const API_URL_AKTIF = isUndanganKeluarga ? API_URL2 : API_URL;
@@ -66,11 +61,11 @@ function getWeddingData() {
       reject(new Error("Tidak dapat terhubung ke Google Sheets."));
     };
 
-    script.src =
-      API_URL +
-      (API_URL.includes("?") ? "&" : "?") +
-      "callback=" +
-      encodeURIComponent(callbackName);
+   script.src =
+     API_URL_AKTIF +
+     (API_URL_AKTIF.includes("?") ? "&" : "?") +
+     "callback=" +
+     encodeURIComponent(callbackName);;
 
     document.body.appendChild(script);
   });
@@ -865,15 +860,15 @@ function loadWishes() {
       '<p class="wishes-empty">Gagal menghubungi Google Sheets.</p>';
   };
 
-  const separator = API_URL.includes("?") ? "&" : "?";
+ const separator = API_URL_AKTIF.includes("?") ? "&" : "?";
 
-  script.src =
-    API_URL +
-    separator +
-    "action=getWishes&callback=" +
-    encodeURIComponent(callbackName) +
-    "&t=" +
-    Date.now();
+ script.src =
+   API_URL_AKTIF +
+   separator +
+   "action=getWishes&callback=" +
+   encodeURIComponent(callbackName) +
+   "&t=" +
+   Date.now();
 
   document.body.appendChild(script);
 }
@@ -936,11 +931,11 @@ function setupRSVP() {
       });
 
       // Kirim data RSVP ke Google Apps Script.
-      await fetch(API_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: body,
-      });
+     await fetch(API_URL_AKTIF, {
+       method: "POST",
+       mode: "no-cors",
+       body: body,
+     });
 
       if (message) {
         message.textContent =
