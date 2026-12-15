@@ -2,8 +2,24 @@
    GOOGLE SHEETS API CONFIGURATION
 ===================================================== */
 
+/* =====================================================
+   GOOGLE SHEETS API CONFIGURATION
+===================================================== */
+
+// Undangan utama
 const API_URL =
   "https://script.google.com/macros/s/AKfycbwNzU35B1q2CqiL3LerZj-g4Wk0_vYYYu1d9ugrlt815Y6rscz5sJQRS-NZlnJDlLQB/exec";
+
+// Undangan kedua (keluarga)
+const API_URL2 =
+  "https://script.google.com/macros/s/AKfycbwjxeNcyWF60JSM9-Zm-EIgR9l6uMBvv0abxnxXya2pEe8m6eNbwk129UhcnVPYwzUndQ/exec";
+
+// Deteksi alamat undangan
+const isUndanganKeluarga =
+  window.location.pathname.replace(/\/+$/, "") === "/keluarga";
+
+// Pilih API berdasarkan alamat
+const API_URL_AKTIF = isUndanganKeluarga ? API_URL2 : API_URL;
 
 const params = new URLSearchParams(window.location.search);
 
