@@ -593,7 +593,7 @@ function setupMusic() {
   let musicUrl = String(weddingData.musicUrl || "").trim();
 
   if (!musicUrl) {
-    musicUrl = "assets/musik/lagu.mp3";
+   musicUrl = "/assets/musik/lagu.mp3";
   }
 
   let parsedUrl;
@@ -605,7 +605,7 @@ function setupMusic() {
       throw new Error("Protokol URL tidak didukung.");
     }
   } catch (error) {
-    parsedUrl = new URL("assets/musik/lagu.mp3", window.location.href);
+    parsedUrl = new URL("/assets/musik/lagu.mp3", window.location.origin);
   }
 
   weddingAudio.src = parsedUrl.href;
